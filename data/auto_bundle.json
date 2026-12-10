@@ -1,11 +1,11 @@
 {
   "meta": {
-    "generated_at": "2026-12-09T12:18:43.936Z",
+    "generated_at": "2026-12-10T15:02:13.003Z",
     "agent_model": "deepseek-flash",
-    "total_versions": 455,
+    "total_versions": 456,
     "date_range": {
       "start": "2025-03-04",
-      "end": "2026-12-08"
+      "end": "2026-12-09"
     },
     "highlight_count": 79,
     "capability_count": 8,
@@ -70,11 +70,1213 @@
       "color": "#dc2626",
       "summary": "源代码经由 npm map file 一夜之间泄漏，社区把它拆解成了一门学问。adaptive thinking 把推理深度交给模型自己决定，worktree 隔离和 1M 上下文把代理推到了可长时运行的边界——从 Opus 4.6 到 4.8，每一代都在加速这条路。",
       "summary_en": "The source code leaks overnight via an npm map file, and the community turns the teardown into sport. Adaptive thinking hands reasoning depth to the model itself, while worktree isolation and 1M context push the agent toward hours-long unattended runs — from Opus 4.6 through 4.8, each generation accelerates the path.",
-      "release_count": 239,
+      "release_count": 240,
       "highlight_count": 57
     }
   ],
   "releases": [
+    {
+      "version": "2.1.341",
+      "date": "2026-12-09",
+      "epoch_id": "epoch5",
+      "source": "changelog",
+      "changes": [
+        {
+          "raw": "Added `customHeadersHelper`, a setting for a command that adds HTTP headers to model requests, for gateways that need a short-lived token",
+          "category": "feat",
+          "importance": 3,
+          "summary": "支持自定义请求头助手，适配网关鉴权",
+          "summary_en": "Add custom headers helper for gateway auth",
+          "why_matters": "便于通过需要短期令牌的企业网关调用模型。",
+          "why_matters_en": "Enables model access through gateways requiring short-lived auth tokens.",
+          "capability_ids": [
+            "integrations_ecosystem",
+            "governance_security"
+          ]
+        },
+        {
+          "raw": "Fixed sessions starting in auto mode when `\"defaultMode\": \"default\"` is at the top level of your managed or user settings; they now start in manual mode",
+          "category": "fix",
+          "importance": 4,
+          "summary": "修复默认模式被误判为自动模式",
+          "summary_en": "Fix default mode incorrectly starting auto",
+          "why_matters": "避免未预期的自动执行，尊重用户配置。",
+          "why_matters_en": "Prevents unintended autonomous actions and respects configured default mode.",
+          "capability_ids": [
+            "automation_autonomy",
+            "governance_security"
+          ]
+        },
+        {
+          "raw": "Fixed plugins and skills from your claude.ai account not syncing when `DISABLE_TELEMETRY` or `DO_NOT_TRACK` is set, or when your editor's telemetry is off in VS Code",
+          "category": "fix",
+          "importance": 3,
+          "summary": "修复关闭遥测时插件与技能不同步",
+          "summary_en": "Fix claude.ai plugins/skills not syncing with telemetry off",
+          "why_matters": "用户关闭遥测不应影响账号资源同步。",
+          "why_matters_en": "Telemetry opt-out should not block syncing account resources.",
+          "capability_ids": [
+            "integrations_ecosystem",
+            "governance_security",
+            "multimodal_interfaces"
+          ]
+        },
+        {
+          "raw": "Fixed remote MCP servers asking you to sign in again after several sessions used them at once, and your answer to a server's question sometimes being lost",
+          "category": "fix",
+          "importance": 4,
+          "summary": "修复远程MCP重复登录与回答丢失",
+          "summary_en": "Fix remote MCP re-auth prompts and lost answers",
+          "why_matters": "提升多会话下MCP连接稳定性与交互可靠性。",
+          "why_matters_en": "Improves MCP connection stability and reliability across concurrent sessions.",
+          "capability_ids": [
+            "integrations_ecosystem",
+            "governance_security"
+          ]
+        },
+        {
+          "raw": "Fixed images sometimes being dropped from the conversation",
+          "category": "fix",
+          "importance": 3,
+          "summary": "修复对话中图片偶尔丢失的问题",
+          "summary_en": "Fix images occasionally dropped from chats",
+          "why_matters": "保证多模态上下文完整。",
+          "why_matters_en": "Preserves multimodal context integrity.",
+          "capability_ids": [
+            "multimodal_interfaces",
+            "memory_context"
+          ]
+        },
+        {
+          "raw": "Fixed compaction failing in conversations with many large images, and some turns that read many large files ending with \"Autocompact is thrashing\"",
+          "category": "fix",
+          "importance": 4,
+          "summary": "修复大图片/大文件导致压缩失败",
+          "summary_en": "Fix compaction failures with many large images/files",
+          "why_matters": "避免长上下文压缩失败导致对话中断。",
+          "why_matters_en": "Prevents context compaction failures that disrupt long conversations.",
+          "capability_ids": [
+            "memory_context",
+            "multimodal_interfaces"
+          ]
+        },
+        {
+          "raw": "Fixed scheduled tasks sometimes running in several sessions at once, or not running in a background session that was restarted",
+          "category": "fix",
+          "importance": 4,
+          "summary": "修复定时任务重复执行或漏执行",
+          "summary_en": "Fix scheduled tasks running concurrently or not restarting",
+          "why_matters": "确保定时自动化只执行一次且可恢复。",
+          "why_matters_en": "Ensures scheduled automation runs exactly once and recovers after restart.",
+          "capability_ids": [
+            "automation_autonomy",
+            "execution_workspace"
+          ]
+        },
+        {
+          "raw": "Fixed background sessions sometimes repeating their first prompt or a tool call after a restart",
+          "category": "fix",
+          "importance": 4,
+          "summary": "修复后台会话重启后重复首提示",
+          "summary_en": "Fix repeated prompts/tool calls after session restart",
+          "why_matters": "避免重复执行工具操作造成副作用。",
+          "why_matters_en": "Prevents duplicate tool execution and side effects after restarts.",
+          "capability_ids": [
+            "automation_autonomy",
+            "execution_workspace"
+          ]
+        },
+        {
+          "raw": "Fixed background sessions on macOS losing their sign-in and network access after you log out of your Mac; they now restart the next time you open `claude agents`",
+          "category": "fix",
+          "importance": 3,
+          "summary": "修复macOS后台会话注销后失联",
+          "summary_en": "Fix macOS background sessions losing auth after logout",
+          "why_matters": "保持后台代理在系统注销后可恢复。",
+          "why_matters_en": "Keeps background agents recoverable after macOS logout.",
+          "capability_ids": [
+            "execution_workspace",
+            "automation_autonomy"
+          ]
+        },
+        {
+          "raw": "Fixed auto mode denying some actions on models such as Sonnet 5.5 and Haiku 5.5; its notice about billed safety checks now waits for your answer",
+          "category": "fix",
+          "importance": 3,
+          "summary": "修复自动模式误拒操作与提示阻塞",
+          "summary_en": "Fix auto mode denials on some models and notice timing",
+          "why_matters": "提升自动模式兼容性并避免计费提示干扰。",
+          "why_matters_en": "Improves auto-mode compatibility and prevents billing notice interference.",
+          "capability_ids": [
+            "automation_autonomy",
+            "governance_security"
+          ]
+        },
+        {
+          "raw": "Fixed \"Always allow\" rules being asked for again after you accept a plan in the desktop app or an IDE",
+          "category": "fix",
+          "importance": 3,
+          "summary": "修复接受计划后权限规则重复询问",
+          "summary_en": "Fix repeated Always allow prompts after plan acceptance",
+          "why_matters": "减少重复授权打断工作流。",
+          "why_matters_en": "Reduces repeated permission prompts that interrupt workflows.",
+          "capability_ids": [
+            "governance_security",
+            "execution_workspace",
+            "multimodal_interfaces"
+          ]
+        },
+        {
+          "raw": "Fixed resumed sessions sometimes missing earlier messages in `claude -p`, and refusing edits to files that hadn't changed",
+          "category": "fix",
+          "importance": 4,
+          "summary": "修复恢复会话丢失消息与误拒编辑",
+          "summary_en": "Fix resume losing messages and refusing valid edits",
+          "why_matters": "保证会话恢复后的上下文与编辑权限正确。",
+          "why_matters_en": "Ensures correct context and edit permissions after resuming.",
+          "capability_ids": [
+            "memory_context",
+            "execution_workspace"
+          ]
+        },
+        {
+          "raw": "Fixed `claude -p` printing a blank line, instead of the error, when a built-in command such as `/compact` fails",
+          "category": "fix",
+          "importance": 2,
+          "summary": "修复命令失败时输出空白而非错误",
+          "summary_en": "Fix blank output when built-in commands fail in claude -p",
+          "why_matters": "便于诊断失败原因。",
+          "why_matters_en": "Makes failures diagnosable instead of silent.",
+          "capability_ids": [
+            "execution_workspace"
+          ]
+        },
+        {
+          "raw": "Fixed `/model` and `/fast` sometimes saying that fast mode is on when it isn't",
+          "category": "fix",
+          "importance": 2,
+          "summary": "修复快速模式状态显示错误",
+          "summary_en": "Fix incorrect fast mode status shown by /model and /fast",
+          "why_matters": "避免误导用户对当前模型状态的判断。",
+          "why_matters_en": "Prevents misleading status about current model mode.",
+          "capability_ids": [
+            "reasoning_workflows"
+          ]
+        },
+        {
+          "raw": "Fixed memory growing by a gigabyte or more when Claude edits large files many times in one turn, in the desktop app, VS Code and `claude -p`",
+          "category": "perf",
+          "importance": 4,
+          "summary": "修复大文件多次编辑导致内存暴涨",
+          "summary_en": "Fix memory blowup from repeated large-file edits",
+          "why_matters": "提升稳定性并避免桌面/IDE内存耗尽。",
+          "why_matters_en": "Improves stability and prevents memory exhaustion in desktop/IDE.",
+          "capability_ids": [
+            "execution_workspace",
+            "memory_context",
+            "multimodal_interfaces"
+          ]
+        },
+        {
+          "raw": "Fixed Claude working outside its worktree after you rewind or edit a message in the desktop app",
+          "category": "fix",
+          "importance": 4,
+          "summary": "修复回退后Claude越出工作树",
+          "summary_en": "Fix Claude leaving worktree after rewind/edit",
+          "why_matters": "避免会话修改工作树外文件，保障隔离安全。",
+          "why_matters_en": "Prevents edits outside the worktree, preserving session isolation and safety.",
+          "capability_ids": [
+            "execution_workspace",
+            "delegation_collaboration",
+            "multimodal_interfaces"
+          ]
+        },
+        {
+          "raw": "Fixed Claude's `pkill` commands on macOS sometimes ending other sessions in the desktop app",
+          "category": "fix",
+          "importance": 4,
+          "summary": "修复pkill误杀其他桌面会话",
+          "summary_en": "Fix pkill killing other desktop sessions",
+          "why_matters": "防止一个会话的命令终止其他会话，降低误伤。",
+          "why_matters_en": "Stops commands in one session from terminating other sessions, reducing collateral damage.",
+          "capability_ids": [
+            "execution_workspace",
+            "governance_security",
+            "multimodal_interfaces"
+          ]
+        },
+        {
+          "raw": "Fixed `claude doctor`, `claude update`, `/status` and plugin installs hanging for up to 10 minutes when npm or git doesn't respond",
+          "category": "fix",
+          "importance": 3,
+          "summary": "修复npm/git无响应时命令长时间挂起",
+          "summary_en": "Fix long hangs when npm/git is unresponsive",
+          "why_matters": "避免诊断、更新和插件安装被外部依赖卡住。",
+          "why_matters_en": "Keeps diagnostics, updates, and plugin installs from stalling on external dependencies.",
+          "capability_ids": [
+            "integrations_ecosystem",
+            "automation_autonomy"
+          ]
+        },
+        {
+          "raw": "Fixed freezes when you expand a very large diff, import another agent's settings with thousands of MCP servers, or change thousands of files that a `FileChanged` hook watches",
+          "category": "perf",
+          "importance": 4,
+          "summary": "修复大数据量下界面卡死",
+          "summary_en": "Fix UI freezes on very large diffs/settings/files",
+          "why_matters": "提升大规模仓库与配置场景下的可用性。",
+          "why_matters_en": "Improves usability in large repositories and configuration-heavy scenarios.",
+          "capability_ids": [
+            "execution_workspace",
+            "automation_autonomy",
+            "integrations_ecosystem"
+          ]
+        },
+        {
+          "raw": "Fixed finished subagents not getting your messages after you move a session to the background",
+          "category": "fix",
+          "importance": 4,
+          "summary": "修复后台会话子代理收不到消息",
+          "summary_en": "Fix subagents missing messages after backgrounding",
+          "why_matters": "保证后台多代理协作的通信可靠。",
+          "why_matters_en": "Ensures reliable communication in background multi-agent workflows.",
+          "capability_ids": [
+            "delegation_collaboration",
+            "automation_autonomy"
+          ]
+        },
+        {
+          "raw": "Fixed the agents view forgetting your `/model`, `/effort` and `/fast` choices for new sessions after an update",
+          "category": "fix",
+          "importance": 3,
+          "summary": "修复更新后新会话丢失模型偏好",
+          "summary_en": "Fix new sessions losing model/effort choices",
+          "why_matters": "保持用户偏好跨更新一致，减少重复设置。",
+          "why_matters_en": "Keeps preferences consistent across updates and avoids reconfiguration.",
+          "capability_ids": [
+            "memory_context",
+            "reasoning_workflows"
+          ]
+        },
+        {
+          "raw": "Fixed failed Xcode, Swift and Android Gradle test runs not being marked as failed when their output was piped through another command",
+          "category": "fix",
+          "importance": 4,
+          "summary": "修复管道输出导致测试失败未识别",
+          "summary_en": "Fix piped test output hiding failures",
+          "why_matters": "确保测试结果准确，避免漏报失败。",
+          "why_matters_en": "Ensures test results are accurate so failures aren't missed.",
+          "capability_ids": [
+            "execution_workspace",
+            "reasoning_workflows"
+          ]
+        },
+        {
+          "raw": "Fixed Claude Code sometimes undoing another program's edit to `settings.json`, and deleting mistyped permission rules before it could warn you about them",
+          "category": "fix",
+          "importance": 4,
+          "summary": "修复设置文件覆盖与权限规则误删",
+          "summary_en": "Fix settings.json overwrites and permission rule loss",
+          "why_matters": "保护用户配置和权限规则，避免意外破坏。",
+          "why_matters_en": "Protects user configuration and permission rules from accidental damage.",
+          "capability_ids": [
+            "governance_security",
+            "memory_context"
+          ]
+        },
+        {
+          "raw": "Fixed MDM and `managed-settings.json` rules, except `cleanupPeriodDays`, being ignored when server settings hold nothing valid; they can now stop startup (`sandbox.failIfUnavailable`)",
+          "category": "fix",
+          "importance": 4,
+          "summary": "修复MDM托管设置失效",
+          "summary_en": "Fix ignored MDM and managed-settings rules",
+          "why_matters": "确保企业策略生效并可阻止不安全启动。",
+          "why_matters_en": "Ensures enterprise policies apply and can block unsafe startup.",
+          "capability_ids": [
+            "governance_security"
+          ]
+        },
+        {
+          "raw": "Fixed settings in a macOS managed preferences profile being ignored when they're under a `Settings` key; a `cleanupPeriodDays` there now deletes older conversations",
+          "category": "fix",
+          "importance": 3,
+          "summary": "修复macOS托管偏好Settings键被忽略",
+          "summary_en": "Fix macOS managed preferences under Settings key",
+          "why_matters": "让企业策略和清理周期在macOS上生效。",
+          "why_matters_en": "Makes enterprise policies and cleanup periods effective on macOS.",
+          "capability_ids": [
+            "governance_security",
+            "memory_context"
+          ]
+        },
+        {
+          "raw": "Fixed Vertex requests being refused since 2.1.340 when your credential file names your own token service; if they still are, set `CLAUDE_CODE_GOOGLE_CREDENTIAL_HOSTS` to its host in the environment",
+          "category": "fix",
+          "importance": 3,
+          "summary": "修复Vertex自定义凭证主机导致拒绝",
+          "summary_en": "Fix Vertex rejection with custom credential host",
+          "why_matters": "恢复自定义Google凭证服务的Vertex调用。",
+          "why_matters_en": "Restores Vertex calls for custom Google credential services.",
+          "capability_ids": [
+            "integrations_ecosystem"
+          ]
+        },
+        {
+          "raw": "Fixed Bedrock requests failing in the desktop app on networks that need a proxy, when your AWS profile assumes a role",
+          "category": "fix",
+          "importance": 3,
+          "summary": "修复代理网络下Bedrock请求失败",
+          "summary_en": "Fix Bedrock failures on proxy networks with role profiles",
+          "why_matters": "让受限网络中的AWS角色配置可用。",
+          "why_matters_en": "Enables AWS role profiles in restricted proxy networks.",
+          "capability_ids": [
+            "integrations_ecosystem",
+            "multimodal_interfaces"
+          ]
+        },
+        {
+          "raw": "Fixed `claude --teleport` not accepting session links, and `/teleport` asking you to sign in again when it didn't need to",
+          "category": "fix",
+          "importance": 3,
+          "summary": "修复teleport会话链接与重复登录",
+          "summary_en": "Fix teleport session links and unnecessary sign-in",
+          "why_matters": "简化跨设备会话接续并减少认证摩擦。",
+          "why_matters_en": "Simplifies session handoff and reduces authentication friction.",
+          "capability_ids": [
+            "delegation_collaboration",
+            "integrations_ecosystem"
+          ]
+        },
+        {
+          "raw": "Fixed `/code-review` not following a repository's REVIEW.md in cloud sessions",
+          "category": "fix",
+          "importance": 3,
+          "summary": "修复云会话代码审查忽略REVIEW.md",
+          "summary_en": "Fix cloud code review ignoring REVIEW.md",
+          "why_matters": "确保审查遵循仓库自定义规则。",
+          "why_matters_en": "Ensures reviews follow repository-specific rules.",
+          "capability_ids": [
+            "reasoning_workflows",
+            "memory_context"
+          ]
+        },
+        {
+          "raw": "Fixed cloud sessions sometimes leaving a message unanswered, ignoring Stop, or bringing back a message that a rewind had removed",
+          "category": "fix",
+          "importance": 5,
+          "summary": "修复云会话漏回复/忽略停止/回退失效",
+          "summary_en": "Fix cloud sessions dropping messages or ignoring Stop",
+          "why_matters": "保障云会话响应、控制与回退一致性。",
+          "why_matters_en": "Ensures cloud sessions respond reliably and honor user controls.",
+          "capability_ids": [
+            "automation_autonomy",
+            "execution_workspace"
+          ]
+        },
+        {
+          "raw": "Fixed Claude in Chrome switching to another session's browser, and saying that no browser is connected when the connection had stopped answering",
+          "category": "fix",
+          "importance": 3,
+          "summary": "修复Chrome会话串用与断连误报",
+          "summary_en": "Fix Chrome session mixup and false disconnect",
+          "why_matters": "避免切换到其他会话的浏览器或误报未连接。",
+          "why_matters_en": "Prevents using another session's browser or false no-browser errors.",
+          "capability_ids": [
+            "integrations_ecosystem"
+          ]
+        },
+        {
+          "raw": "Fixed the terminal being left unusable when `claude attach` is killed, and the keyboard staying stuck after another program exits; pressing Enter now brings it back",
+          "category": "fix",
+          "importance": 4,
+          "summary": "修复终端卡死与键盘失灵问题",
+          "summary_en": "Fix terminal hang and stuck keyboard after attach exit",
+          "why_matters": "终端不可用会阻断所有后续操作，按回车可恢复。",
+          "why_matters_en": "An unusable terminal blocks all follow-up work, now recoverable with Enter.",
+          "capability_ids": [
+            "execution_workspace"
+          ]
+        },
+        {
+          "raw": "Fixed words like \"down\" or \"escape\" acting as keys in menus and questions when you type quickly or dictate",
+          "category": "fix",
+          "importance": 2,
+          "summary": "修复输入词被误判为快捷键",
+          "summary_en": "Fix typed words triggering menu shortcuts",
+          "why_matters": "快速输入或语音输入时菜单和问题选项会被误触发。",
+          "why_matters_en": "Fast typing or dictation could accidentally trigger menu and question choices.",
+          "capability_ids": [
+            "multimodal_interfaces"
+          ]
+        },
+        {
+          "raw": "Fixed fullscreen mode sometimes not copying the text you selected, and not following new output after you scroll to the bottom",
+          "category": "fix",
+          "importance": 3,
+          "summary": "修复全屏复制失效与不跟随输出",
+          "summary_en": "Fix fullscreen copy and auto-follow output",
+          "why_matters": "保证全屏下选择文本可复制并持续看到新输出。",
+          "why_matters_en": "Ensures selected text copies correctly and new output stays visible in fullscreen.",
+          "capability_ids": [
+            "execution_workspace"
+          ]
+        },
+        {
+          "raw": "Fixed missing items in very long lists, tables inside lists showing as plain text, and Hindi, Bengali and similar text being cut at the right edge of the window",
+          "category": "fix",
+          "importance": 3,
+          "summary": "修复长列表缺项与多语言截断",
+          "summary_en": "Fix long list gaps and multilingual text clipping",
+          "why_matters": "长列表、表格和南亚文字显示更完整。",
+          "why_matters_en": "Long lists, tables, and South Asian scripts now render more completely.",
+          "capability_ids": [
+            "execution_workspace",
+            "multimodal_interfaces"
+          ]
+        },
+        {
+          "raw": "Remote Control: Fixed the connection ending after one refused request, and Claude starting again by itself after you press Stop all tasks",
+          "category": "fix",
+          "importance": 4,
+          "summary": "修复远程控制断连与停止后自启",
+          "summary_en": "Fix remote control disconnect and restart after stop",
+          "why_matters": "远程会话更稳定，停止所有任务后不会自行重启。",
+          "why_matters_en": "Remote sessions are more stable and no longer restart after stopping all tasks.",
+          "capability_ids": [
+            "automation_autonomy",
+            "integrations_ecosystem",
+            "delegation_collaboration",
+            "multimodal_interfaces"
+          ]
+        },
+        {
+          "raw": "Remote Control: Fixed session titles changing after a reconnect, and new names not reaching VS Code or the Claude apps",
+          "category": "fix",
+          "importance": 2,
+          "summary": "修复远程会话标题不同步",
+          "summary_en": "Fix remote session title sync after reconnect",
+          "why_matters": "重连后标题保持一致并同步到各客户端。",
+          "why_matters_en": "Titles stay consistent and sync to all clients after reconnecting.",
+          "capability_ids": [
+            "integrations_ecosystem",
+            "delegation_collaboration",
+            "multimodal_interfaces"
+          ]
+        },
+        {
+          "raw": "Remote Control: Fixed phones and the web not telling you when a safeguard switched the conversation to another model",
+          "category": "fix",
+          "importance": 3,
+          "summary": "修复模型切换安全提示缺失",
+          "summary_en": "Fix missing safeguard model-switch notice",
+          "why_matters": "用户能及时知道会话因安全策略切换模型。",
+          "why_matters_en": "Users are promptly told when a safeguard switches the conversation model.",
+          "capability_ids": [
+            "governance_security",
+            "integrations_ecosystem",
+            "delegation_collaboration",
+            "multimodal_interfaces"
+          ]
+        },
+        {
+          "raw": "Windows: Fixed commands that Claude runs continuing after you quit the app, and background commands after you rewind",
+          "category": "fix",
+          "importance": 4,
+          "summary": "修复退出后命令仍在后台运行",
+          "summary_en": "Fix commands running after app quit on Windows",
+          "why_matters": "退出应用或回退后不应残留后台命令。",
+          "why_matters_en": "No background commands should remain after quitting the app or rewinding.",
+          "capability_ids": [
+            "execution_workspace",
+            "automation_autonomy"
+          ]
+        },
+        {
+          "raw": "Windows: Fixed folders that you trusted in VS Code being asked about again in a terminal, and the other way round",
+          "category": "fix",
+          "importance": 3,
+          "summary": "修复受信任文件夹重复询问",
+          "summary_en": "Fix repeated trust prompts across VS Code and terminal",
+          "why_matters": "信任状态在VS Code与终端间保持一致。",
+          "why_matters_en": "Trust status stays consistent between VS Code and the terminal.",
+          "capability_ids": [
+            "governance_security",
+            "integrations_ecosystem",
+            "multimodal_interfaces"
+          ]
+        },
+        {
+          "raw": "Improved compaction speed: `/compact`, auto-compact and `/rewind` now write the summary directly, without a draft first",
+          "category": "perf",
+          "importance": 3,
+          "summary": "提升上下文压缩速度",
+          "summary_en": "Speed up compaction by writing summary directly",
+          "why_matters": "减少/compact、自动压缩和回退的等待时间。",
+          "why_matters_en": "Reduces waiting for /compact, auto-compact, and rewind.",
+          "capability_ids": [
+            "memory_context"
+          ]
+        },
+        {
+          "raw": "Improved how quickly plugins load when you have many, especially on Windows",
+          "category": "perf",
+          "importance": 3,
+          "summary": "提升多插件加载速度",
+          "summary_en": "Speed up plugin loading, especially on Windows",
+          "why_matters": "插件多时启动和加载更快。",
+          "why_matters_en": "Startup and loading are faster when many plugins are installed.",
+          "capability_ids": [
+            "integrations_ecosystem"
+          ]
+        },
+        {
+          "raw": "Improved the agents view: while it's open, agents that have finished usually stay ready for up to 4 hours instead of one",
+          "category": "improvement",
+          "importance": 3,
+          "summary": "延长已完成代理的就绪时间",
+          "summary_en": "Keep finished agents ready for up to 4 hours",
+          "why_matters": "打开代理视图时已完成任务更久可用。",
+          "why_matters_en": "Finished agents remain available longer while the agents view is open.",
+          "capability_ids": [
+            "delegation_collaboration",
+            "automation_autonomy"
+          ]
+        },
+        {
+          "raw": "Improved plan approval: if you start typing while \"Yes\" is selected, your words now go to Claude as feedback",
+          "category": "improvement",
+          "importance": 3,
+          "summary": "计划批准时输入可转为反馈",
+          "summary_en": "Typing during plan approval becomes feedback",
+          "why_matters": "无需取消批准即可直接补充意见。",
+          "why_matters_en": "You can add feedback directly without canceling approval.",
+          "capability_ids": [
+            "reasoning_workflows"
+          ]
+        },
+        {
+          "raw": "Improved Linux and WSL: Claude Code now says why when the sandbox can't start",
+          "category": "improvement",
+          "importance": 3,
+          "summary": "沙箱启动失败时说明原因",
+          "summary_en": "Explain why sandbox fails to start on Linux/WSL",
+          "why_matters": "Linux和WSL用户能快速定位沙箱启动问题。",
+          "why_matters_en": "Linux and WSL users can quickly diagnose sandbox startup failures.",
+          "capability_ids": [
+            "governance_security",
+            "execution_workspace"
+          ]
+        },
+        {
+          "raw": "Improved cloud sessions: Claude can now tell when your network settings blocked a site, so it's less likely to try other sites",
+          "category": "improvement",
+          "importance": 2,
+          "summary": "云会话可识别网络拦截，减少无效尝试",
+          "summary_en": "Cloud sessions detect blocked sites and avoid retries",
+          "why_matters": "避免在受限网络上反复尝试被拦截站点，节省时间。",
+          "why_matters_en": "Prevents repeated attempts to blocked sites under restricted networks, saving time.",
+          "capability_ids": [
+            "execution_workspace",
+            "automation_autonomy"
+          ]
+        },
+        {
+          "raw": "Improved managed settings: turning auto mode off for your organization now also applies to running sessions, soon after they next enter auto mode",
+          "category": "improvement",
+          "importance": 3,
+          "summary": "组织关闭自动模式将同步到运行中会话",
+          "summary_en": "Org auto-mode off now applies to running sessions",
+          "why_matters": "管理员可及时控制运行中会话，避免策略滞后。",
+          "why_matters_en": "Admins can enforce policy on running sessions without waiting for restart.",
+          "capability_ids": [
+            "governance_security",
+            "automation_autonomy"
+          ]
+        },
+        {
+          "raw": "Changed sandboxed commands to no longer read saved SSH, cloud and similar logins by default; allow one with `sandbox.filesystem.allowRead`, or all with `sandbox.credentials.preset` set to `\"none\"`",
+          "category": "security",
+          "importance": 4,
+          "summary": "沙箱默认不再读取已保存的登录凭据",
+          "summary_en": "Sandbox no longer reads saved logins by default",
+          "why_matters": "默认隔离凭据，降低敏感登录信息泄露风险。",
+          "why_matters_en": "Isolates credentials by default, reducing risk of sensitive login leakage.",
+          "capability_ids": [
+            "governance_security",
+            "execution_workspace"
+          ]
+        },
+        {
+          "raw": "Changed for Claude Desktop admins: hiding saved logins is paused in Desktop, except with telemetry off, or on third-party providers where Claude Code's own settings turn on the sandbox",
+          "category": "security",
+          "importance": 3,
+          "summary": "桌面端暂停隐藏已保存登录信息",
+          "summary_en": "Desktop pauses hiding saved-login credentials for admins",
+          "why_matters": "管理员需了解该安全行为变化，避免误判凭据可见性。",
+          "why_matters_en": "Admins need to know this security behavior change to avoid misjudging credential visibility.",
+          "capability_ids": [
+            "governance_security",
+            "multimodal_interfaces"
+          ]
+        },
+        {
+          "raw": "Changed for Claude Desktop admins: to keep access, set `sandbox.credentials.preset` to `\"none\"` in managed settings; without `parentSettingsBehavior: \"merge\"`, any setting there turns the sandbox off",
+          "category": "breaking",
+          "importance": 3,
+          "summary": "桌面端管理员需配置凭据预设以保留访问",
+          "summary_en": "Desktop admins must set credential preset to keep access",
+          "why_matters": "配置不当会关闭沙箱或影响访问，管理员需及时调整。",
+          "why_matters_en": "Misconfiguration can disable sandbox or break access, so admins must update.",
+          "capability_ids": [
+            "governance_security",
+            "multimodal_interfaces"
+          ]
+        },
+        {
+          "raw": "Changed demo mode (`IS_DEMO`) and background sessions to ask for folder trust; to skip it, set `projects[\"<path>\"].hasTrustDialogAccepted` to `true` in `~/.claude.json` (use `/` in Windows paths)",
+          "category": "security",
+          "importance": 3,
+          "summary": "演示与后台会话需确认文件夹信任",
+          "summary_en": "Demo and background sessions now require folder trust",
+          "why_matters": "防止未信任目录被自动访问，提升本地安全。",
+          "why_matters_en": "Prevents automatic access to untrusted folders, improving local security.",
+          "capability_ids": [
+            "governance_security",
+            "execution_workspace"
+          ]
+        },
+        {
+          "raw": "Changed Claude to ask before it uses a worktree of another repository, such as a submodule, that you haven't trusted",
+          "category": "security",
+          "importance": 3,
+          "summary": "使用未信任的其他仓库工作树前需确认",
+          "summary_en": "Ask before using untrusted worktree from another repo",
+          "why_matters": "避免 Claude 未经许可访问关联仓库代码。",
+          "why_matters_en": "Prevents Claude from accessing related repository code without permission.",
+          "capability_ids": [
+            "governance_security",
+            "execution_workspace",
+            "delegation_collaboration"
+          ]
+        },
+        {
+          "raw": "Changed `claude -p` to stop before continuing another account's or API key's session (rolling out). `--allow-account-switch` or `CLAUDE_CODE_DISABLE_ACCOUNT_DIALOG=1` lets it continue",
+          "category": "security",
+          "importance": 4,
+          "summary": "命令行会话跨账户继续前需确认",
+          "summary_en": "CLI stops before continuing another account's session",
+          "why_matters": "防止会话在不同账户或密钥间意外串用。",
+          "why_matters_en": "Prevents sessions from unexpectedly crossing accounts or API keys.",
+          "capability_ids": [
+            "governance_security",
+            "execution_workspace"
+          ]
+        },
+        {
+          "raw": "Changed auto mode to tell Claude to stop only the programs it started, unless you ask it to stop another",
+          "category": "improvement",
+          "importance": 3,
+          "summary": "自动模式仅停止其启动的程序",
+          "summary_en": "Auto mode stops only programs it started",
+          "why_matters": "减少误停用户或其他程序的风险。",
+          "why_matters_en": "Reduces risk of stopping user or unrelated programs.",
+          "capability_ids": [
+            "automation_autonomy",
+            "governance_security"
+          ]
+        },
+        {
+          "raw": "Changed claude.ai connectors that your organization limits: tools without a setting of their own now ask before every use",
+          "category": "security",
+          "importance": 3,
+          "summary": "受限连接器工具每次使用前需确认",
+          "summary_en": "Org-limited connector tools ask before each use",
+          "why_matters": "组织可确保受限期工具不会被静默调用。",
+          "why_matters_en": "Ensures restricted tools are not silently invoked.",
+          "capability_ids": [
+            "integrations_ecosystem",
+            "governance_security"
+          ]
+        },
+        {
+          "raw": "Changed how MCP sign-in picks its local port: if your provider accepts only one port, set it with `--callback-port`",
+          "category": "fix",
+          "importance": 2,
+          "summary": "MCP 登录可通过参数指定回调端口",
+          "summary_en": "MCP sign-in can set callback port via flag",
+          "why_matters": "解决仅允许单一端口的提供商登录失败问题。",
+          "why_matters_en": "Fixes sign-in failures for providers that accept only one port.",
+          "capability_ids": [
+            "integrations_ecosystem",
+            "multimodal_interfaces"
+          ]
+        },
+        {
+          "raw": "Changed the \"You should know\" plugin to show notes less often",
+          "category": "improvement",
+          "importance": 1,
+          "summary": "插件提示频率降低，减少打扰",
+          "summary_en": "Plugin shows notes less often to reduce noise",
+          "why_matters": "减少不必要提示，提升使用体验。",
+          "why_matters_en": "Reduces unnecessary notifications and improves experience.",
+          "capability_ids": [
+            "integrations_ecosystem"
+          ]
+        },
+        {
+          "raw": "Changed key hints in dialogs to lower case, such as `enter to confirm`; update any scripts that look for the old text",
+          "category": "breaking",
+          "importance": 2,
+          "summary": "对话框按键提示改为小写，需更新脚本",
+          "summary_en": "Dialog key hints are lowercase; update scripts",
+          "why_matters": "旧脚本匹配大写提示文本会失效。",
+          "why_matters_en": "Scripts matching old uppercase hint text will break.",
+          "capability_ids": [
+            "multimodal_interfaces"
+          ]
+        },
+        {
+          "raw": "Gateway: Changed the gateway to start with a warning, instead of not starting, when a `desktop` setting is one that Claude Desktop has removed",
+          "category": "fix",
+          "importance": 3,
+          "summary": "网关遇到已移除设置时告警启动",
+          "summary_en": "Gateway warns and starts on removed desktop setting",
+          "why_matters": "避免因单个废弃设置导致网关完全不可用。",
+          "why_matters_en": "Prevents a single deprecated setting from making the gateway unavailable.",
+          "capability_ids": [
+            "integrations_ecosystem",
+            "multimodal_interfaces"
+          ]
+        },
+        {
+          "raw": "Windows: Changed Bash to refuse most commands whose backslashes a `PreToolUse` hook doubled. Remove such a hook: since 2.1.340 it isn't needed, and it can make `rm` delete the wrong files",
+          "category": "security",
+          "importance": 4,
+          "summary": "Windows 下拒绝反斜杠被钩子翻倍的命令",
+          "summary_en": "Windows Bash rejects commands with hook-doubled backslashes",
+          "why_matters": "防止错误转义导致 rm 删除错误文件。",
+          "why_matters_en": "Prevents escaping bugs from causing rm to delete wrong files.",
+          "capability_ids": [
+            "execution_workspace",
+            "governance_security"
+          ]
+        },
+        {
+          "raw": "Windows: Changed Bash commands to ask before they write, move or delete shortcuts (`.lnk`) and system files",
+          "category": "security",
+          "importance": 3,
+          "summary": "Windows 下写/删快捷方式和系统文件前先确认",
+          "summary_en": "Windows: Bash asks before changing .lnk and system files",
+          "why_matters": "减少误删或覆盖系统文件与快捷方式的风险。",
+          "why_matters_en": "Reduces accidental deletion or overwrite of system files and shortcuts.",
+          "capability_ids": [
+            "governance_security",
+            "execution_workspace"
+          ]
+        },
+        {
+          "raw": "Self-hosted runner: Added `--health-host 127.0.0.1`, a `/readyz` page on the orchestrator, and metrics for refused model requests and for how sessions are released",
+          "category": "feat",
+          "importance": 3,
+          "summary": "自托管运行器新增健康检查与就绪指标",
+          "summary_en": "Self-hosted runner adds health checks and readiness metrics",
+          "why_matters": "便于监控运行器状态并快速排查模型请求问题。",
+          "why_matters_en": "Makes runner health and refused model requests easier to monitor.",
+          "capability_ids": [
+            "execution_workspace",
+            "integrations_ecosystem"
+          ]
+        },
+        {
+          "raw": "Self-hosted runner: Added startup warnings for hooks that can't run and host config that can't be read",
+          "category": "improvement",
+          "importance": 2,
+          "summary": "启动时提示无法运行的钩子和配置错误",
+          "summary_en": "Warn at startup for broken hooks and unreadable config",
+          "why_matters": "提前暴露自托管环境配置问题，减少启动后故障。",
+          "why_matters_en": "Surfaces self-hosted config issues early to reduce runtime failures.",
+          "capability_ids": [
+            "execution_workspace",
+            "automation_autonomy",
+            "integrations_ecosystem"
+          ]
+        },
+        {
+          "raw": "Self-hosted runner: Fixed sessions failing to start when Anthropic's API asked the runner to wait, when their tool lists were very long, and after some failed or leftover git fetches",
+          "category": "fix",
+          "importance": 4,
+          "summary": "修复自托管会话启动失败与长工具列表问题",
+          "summary_en": "Fix self-hosted session start, long tool lists, git fetches",
+          "why_matters": "提升自托管运行器在复杂启动场景下的可靠性。",
+          "why_matters_en": "Improves self-hosted runner reliability across tricky startup cases.",
+          "capability_ids": [
+            "execution_workspace",
+            "integrations_ecosystem"
+          ]
+        },
+        {
+          "raw": "Self-hosted runner: Fixed all sessions ending when the runner ran out of open files, and sessions left running after the runner had an internal error",
+          "category": "fix",
+          "importance": 4,
+          "summary": "修复运行器文件句柄耗尽致全部会话中断",
+          "summary_en": "Fix file-handle exhaustion and internal-error session hangs",
+          "why_matters": "避免运行器资源耗尽或内部错误导致会话集体中断。",
+          "why_matters_en": "Prevents resource exhaustion or internal errors from taking down all sessions.",
+          "capability_ids": [
+            "execution_workspace",
+            "automation_autonomy"
+          ]
+        },
+        {
+          "raw": "Self-hosted runner: Fixed sessions' worktrees being deleted when the server or a proxy refused the session, and sessions picking up another conversation",
+          "category": "fix",
+          "importance": 4,
+          "summary": "修复工作树误删和会话串话问题",
+          "summary_en": "Fix worktree deletion and sessions using wrong chats",
+          "why_matters": "保护会话数据隔离，避免误删工作树和串话。",
+          "why_matters_en": "Protects session isolation and prevents lost worktrees or mixed chats.",
+          "capability_ids": [
+            "execution_workspace",
+            "governance_security",
+            "memory_context",
+            "delegation_collaboration"
+          ]
+        },
+        {
+          "raw": "Self-hosted runner: Fixed the runner not exiting while a program that a post-session hook started still runs, and ignoring time limits and shutdowns when a hook prints without end",
+          "category": "fix",
+          "importance": 3,
+          "summary": "修复钩子卡住导致运行器无法退出或忽略超时",
+          "summary_en": "Fix hooks blocking runner exit and ignoring shutdowns",
+          "why_matters": "保证自托管运行器能按超时和关闭信号正常退出。",
+          "why_matters_en": "Ensures the runner exits cleanly on timeouts and shutdown signals.",
+          "capability_ids": [
+            "automation_autonomy",
+            "execution_workspace"
+          ]
+        },
+        {
+          "raw": "Self-hosted runner: Changed the git commands that start a session; a `git` wrapper must allow new ones, such as `symbolic-ref`, `for-each-ref`, `version` and fetches into `refs/worktree/`",
+          "category": "breaking",
+          "importance": 3,
+          "summary": "启动会话改用新 git 命令，包装器需放行",
+          "summary_en": "New session git commands require wrapper allowlist updates",
+          "why_matters": "使用 git 包装器的自托管环境需更新放行规则才能启动会话。",
+          "why_matters_en": "Self-hosted setups with git wrappers must update allowlists to start sessions.",
+          "capability_ids": [
+            "execution_workspace",
+            "integrations_ecosystem",
+            "delegation_collaboration"
+          ]
+        },
+        {
+          "raw": "Self-hosted runner: Changed how sessions with very long tool lists start: a wrapper script must pass on `--session-args-file`, `--sdk-url` and `CLAUDE_CONFIG_DIR`, and start this version or newer",
+          "category": "breaking",
+          "importance": 4,
+          "summary": "长工具列表启动需包装器传新参数并升级版本",
+          "summary_en": "Long tool lists need wrapper to pass new args and upgrade",
+          "why_matters": "旧版包装器或未传参数将导致长工具列表会话无法启动。",
+          "why_matters_en": "Older wrappers or missing args prevent sessions with long tool lists from starting.",
+          "capability_ids": [
+            "execution_workspace",
+            "integrations_ecosystem"
+          ]
+        },
+        {
+          "raw": "[VSCode] Fixed text in the message box being lost when a session reopens after a window reload, or when the Claude tab moves to another window",
+          "category": "fix",
+          "importance": 3,
+          "summary": "修复重载或移窗后消息框草稿丢失",
+          "summary_en": "Fix draft text lost after reload or moving Claude tab",
+          "why_matters": "避免窗口重载或切换时丢失正在输入的内容。",
+          "why_matters_en": "Prevents losing text you are drafting during reloads or window moves.",
+          "capability_ids": [
+            "execution_workspace",
+            "memory_context"
+          ]
+        },
+        {
+          "raw": "[VSCode] Fixed chats and session history going missing when the open folder is the top of a Windows network share",
+          "category": "fix",
+          "importance": 3,
+          "summary": "修复 Windows 网络共享根目录下聊天记录丢失",
+          "summary_en": "Fix chat history loss on Windows network share roots",
+          "why_matters": "保证在 Windows 网络共享目录中使用时历史记录可正常保存。",
+          "why_matters_en": "Ensures chat history saves correctly when working from Windows network shares.",
+          "capability_ids": [
+            "execution_workspace",
+            "integrations_ecosystem"
+          ]
+        },
+        {
+          "raw": "[VSCode] Fixed chats not starting on Amazon Bedrock when the AWS sign-in takes longer than a minute; its link and code now show while you wait",
+          "category": "fix",
+          "importance": 3,
+          "summary": "修复 Bedrock 登录超时导致聊天无法启动",
+          "summary_en": "Fix Bedrock startup when AWS sign-in takes over a minute",
+          "why_matters": "让慢速 AWS 登录期间也能看到链接和验证码并继续启动聊天。",
+          "why_matters_en": "Shows the link and code during slow AWS sign-in so Bedrock chats can start.",
+          "capability_ids": [
+            "integrations_ecosystem",
+            "governance_security"
+          ]
+        },
+        {
+          "raw": "[VSCode] Fixed pasted text over 50,000 characters being refused: up to about 150 KB is now attached",
+          "category": "fix",
+          "importance": 3,
+          "summary": "修复大段粘贴被拒，支持约 150 KB 文本",
+          "summary_en": "Allow pasted text up to about 150 KB instead of rejecting it",
+          "why_matters": "减少长文本或代码片段粘贴时的输入限制。",
+          "why_matters_en": "Reduces input friction when pasting long text or code snippets.",
+          "capability_ids": [
+            "multimodal_interfaces",
+            "execution_workspace"
+          ]
+        },
+        {
+          "raw": "[VSCode] Fixed \"Something went wrong\" errors when another extension or a page translator changes the chat's text",
+          "category": "fix",
+          "importance": 2,
+          "summary": "修复外部扩展或翻译改动聊天文本时报错",
+          "summary_en": "Fix errors when extensions or translators alter chat text",
+          "why_matters": "提升与其他扩展和页面翻译工具共存时的稳定性。",
+          "why_matters_en": "Improves stability when other extensions or page translators are active.",
+          "capability_ids": [
+            "integrations_ecosystem",
+            "execution_workspace"
+          ]
+        },
+        {
+          "raw": "[VSCode] Fixed new sessions starting at Extra high effort after you moved the effort slider up to Max",
+          "category": "fix",
+          "importance": 3,
+          "summary": "修复将努力滑到 Max 后新会话仍用 Extra high",
+          "summary_en": "Fix new sessions using Extra high after slider set to Max",
+          "why_matters": "确保新会话遵循用户选择的推理努力档位。",
+          "why_matters_en": "Ensures new sessions honor the selected reasoning effort level.",
+          "capability_ids": [
+            "reasoning_workflows",
+            "multimodal_interfaces"
+          ]
+        },
+        {
+          "raw": "[VSCode] Fixed `@terminal` mentions sending another terminal's output, or none",
+          "category": "fix",
+          "importance": 3,
+          "summary": "修复@terminal引用错误终端输出",
+          "summary_en": "Fixed @terminal mentions reading the wrong terminal output",
+          "why_matters": "避免终端上下文错乱导致错误回答。",
+          "why_matters_en": "Prevents wrong terminal context from causing incorrect answers.",
+          "capability_ids": [
+            "execution_workspace"
+          ]
+        },
+        {
+          "raw": "[VSCode] Fixed links that open Claude Code cutting off or garbling their prompt",
+          "category": "fix",
+          "importance": 3,
+          "summary": "修复外部链接打开时提示词被截断",
+          "summary_en": "Fixed prompts being cut off or garbled when opening links",
+          "why_matters": "保证从链接进入的会话内容完整可用。",
+          "why_matters_en": "Ensures sessions opened from links keep the full prompt intact.",
+          "capability_ids": [
+            "integrations_ecosystem"
+          ]
+        },
+        {
+          "raw": "[VSCode] Fixed Claude in the terminal not knowing which file is open until you click in it",
+          "category": "fix",
+          "importance": 3,
+          "summary": "修复终端未识别当前打开文件",
+          "summary_en": "Fixed terminal Claude not knowing the open file until clicked",
+          "why_matters": "无需点击即可获得正确文件上下文。",
+          "why_matters_en": "Provides correct file context without requiring a click.",
+          "capability_ids": [
+            "memory_context",
+            "execution_workspace"
+          ]
+        },
+        {
+          "raw": "[VSCode] Fixed Claude continuing to run after you archive an idle chat from Session history",
+          "category": "fix",
+          "importance": 3,
+          "summary": "修复归档空闲会话后仍在运行",
+          "summary_en": "Fixed Claude continuing to run after archiving an idle chat",
+          "why_matters": "防止后台任务在用户归档后继续消耗资源。",
+          "why_matters_en": "Prevents background work from continuing after a user archives a chat.",
+          "capability_ids": [
+            "automation_autonomy",
+            "execution_workspace"
+          ]
+        },
+        {
+          "raw": "[VSCode] Improved the speed of long chats, and of session history with many sessions",
+          "category": "perf",
+          "importance": 4,
+          "summary": "提升长会话和历史会话加载速度",
+          "summary_en": "Improved speed for long chats and large session history",
+          "why_matters": "减少等待，提升大项目使用体验。",
+          "why_matters_en": "Reduces waiting and improves experience in large projects.",
+          "capability_ids": [
+            "execution_workspace",
+            "memory_context"
+          ]
+        },
+        {
+          "raw": "[VSCode] Changed permission prompts and questions to leave the keyboard in the message box, so you can keep typing when one appears",
+          "category": "improvement",
+          "importance": 3,
+          "summary": "权限提示出现时仍可继续输入",
+          "summary_en": "Permission prompts no longer steal focus from the message box",
+          "why_matters": "减少打断，让用户保持输入流畅。",
+          "why_matters_en": "Reduces interruptions and keeps typing flow smooth.",
+          "capability_ids": [
+            "governance_security",
+            "execution_workspace"
+          ]
+        },
+        {
+          "raw": "[VSCode] Changed chats to start only in folders that you trust, including your home folder",
+          "category": "security",
+          "importance": 4,
+          "summary": "仅允许在受信任文件夹启动会话",
+          "summary_en": "Chats now start only in trusted folders, including home",
+          "why_matters": "防止在不受信任目录中意外执行操作。",
+          "why_matters_en": "Prevents accidental actions in untrusted directories.",
+          "capability_ids": [
+            "governance_security"
+          ]
+        },
+        {
+          "raw": "[Claude Code on the web] Added automatic resuming of subagents after a cloud session restarts; you can still answer their permission prompts",
+          "category": "feat",
+          "importance": 4,
+          "summary": "云会话重启后自动恢复子代理",
+          "summary_en": "Subagents auto-resume after a cloud session restarts",
+          "why_matters": "保持多代理任务连续，减少人工恢复成本。",
+          "why_matters_en": "Keeps multi-agent work continuous and reduces manual recovery.",
+          "capability_ids": [
+            "delegation_collaboration",
+            "automation_autonomy",
+            "multimodal_interfaces",
+            "governance_security"
+          ]
+        },
+        {
+          "raw": "[Claude Code on the web] Fixed recurring scheduled tasks sometimes being skipped when their session couldn't start, and showing as finished while subagents were still working",
+          "category": "fix",
+          "importance": 4,
+          "summary": "修复定时任务被跳过和误报完成",
+          "summary_en": "Fixed scheduled tasks being skipped or shown finished early",
+          "why_matters": "确保自动化任务可靠执行且状态准确。",
+          "why_matters_en": "Ensures automation runs reliably with accurate status.",
+          "capability_ids": [
+            "automation_autonomy",
+            "delegation_collaboration",
+            "multimodal_interfaces"
+          ]
+        },
+        {
+          "raw": "[Claude Code on the web] Fixed the working indicator and Stop button disappearing after you set a goal with `/goal`",
+          "category": "fix",
+          "importance": 2,
+          "summary": "修复/goal后工作指示和停止按钮消失",
+          "summary_en": "Fixed working indicator and Stop button disappearing after /goal",
+          "why_matters": "让用户能随时查看状态并停止任务。",
+          "why_matters_en": "Lets users check status and stop tasks at any time.",
+          "capability_ids": [
+            "execution_workspace",
+            "automation_autonomy",
+            "multimodal_interfaces"
+          ]
+        },
+        {
+          "raw": "[Claude Code on the web] Improved the error when a session can't start in a self-hosted environment: it can now say that the repository couldn't be prepared or the branch or tag couldn't be found",
+          "category": "improvement",
+          "importance": 3,
+          "summary": "优化自托管会话启动失败错误信息",
+          "summary_en": "Improved error messages when self-hosted sessions fail to start",
+          "why_matters": "帮助用户快速定位仓库或分支问题。",
+          "why_matters_en": "Helps users quickly identify repository or branch issues.",
+          "capability_ids": [
+            "integrations_ecosystem",
+            "multimodal_interfaces"
+          ]
+        },
+        {
+          "raw": "[Remote Control] Added \"Compare against\" to a session's Changes pane at claude.ai/code, to compare its pushed commits with another GitHub branch",
+          "category": "feat",
+          "importance": 3,
+          "summary": "新增会话提交与GitHub分支对比",
+          "summary_en": "Added Compare against for session commits vs GitHub branch",
+          "why_matters": "方便审查远程会话代码改动。",
+          "why_matters_en": "Makes reviewing remote session changes easier.",
+          "capability_ids": [
+            "integrations_ecosystem",
+            "delegation_collaboration",
+            "multimodal_interfaces"
+          ]
+        },
+        {
+          "raw": "[Remote Control] Improved choosing where a new session starts at claude.ai/code: you now pick a computer first, then one of its folders",
+          "category": "improvement",
+          "importance": 3,
+          "summary": "改进新会话启动位置选择流程",
+          "summary_en": "Improved choosing where new remote sessions start",
+          "why_matters": "先选电脑再选文件夹，减少选错位置。",
+          "why_matters_en": "Pick a computer then folder, reducing wrong selections.",
+          "capability_ids": [
+            "execution_workspace",
+            "delegation_collaboration",
+            "multimodal_interfaces"
+          ]
+        },
+        {
+          "raw": "[Claude Tag] Added a read-only level for github.com repositories in admin settings, so Claude can read a repository from Slack but can't push or comment",
+          "category": "feat",
+          "importance": 4,
+          "summary": "新增GitHub仓库只读权限级别",
+          "summary_en": "Added read-only level for github.com repositories",
+          "why_matters": "允许Slack读取仓库而不授予写权限。",
+          "why_matters_en": "Allows Slack reads without granting write access.",
+          "capability_ids": [
+            "governance_security",
+            "integrations_ecosystem"
+          ]
+        },
+        {
+          "raw": "[Code Review] Fixed placeholder names in angle brackets, such as an ID in a URL path, sometimes missing from review comments on GitHub",
+          "category": "fix",
+          "importance": 2,
+          "summary": "修复代码审查中尖括号占位符丢失",
+          "summary_en": "Fixed angle-bracket placeholders missing in review comments",
+          "why_matters": "确保GitHub审查评论保留完整标识符。",
+          "why_matters_en": "Ensures GitHub review comments keep full identifiers.",
+          "capability_ids": [
+            "integrations_ecosystem"
+          ]
+        }
+      ],
+      "signals": [
+        {
+          "title": "Show HN: Frostbyte – A lightweight Linear alternative for you and Claude Code",
+          "points": 56,
+          "url": "https://getfrostbyte.dev/?via=hn"
+        },
+        {
+          "title": "Show HN: Minimail – A Gmail client for multiple accounts and AI agents",
+          "points": 53,
+          "url": "https://github.com/riseandignite/minimail"
+        },
+        {
+          "title": "Show HN: Platen Reader, a free and OSS EPUB Reader for iOS and Mac",
+          "points": 51,
+          "url": "https://shahidhussain.com/projects/platen-reader/"
+        }
+      ],
+      "highlight_score": 40
+    },
     {
       "version": "2.1.340",
       "date": "2026-12-08",
@@ -1063,22 +2265,27 @@
       ],
       "signals": [
         {
-          "title": "Claude Coke: Would Al agents buy cocaine from the dark web?",
-          "points": 134,
-          "url": "https://ghollbeck.github.io/claude-coke-blog/"
-        },
-        {
           "title": "From one Claude Code session to a team of agents",
           "points": 62,
           "url": "https://rjcorwin.github.io/blog/from-one-claude-code-session-to-a-team-of-agents.html"
         },
         {
           "title": "Show HN: Frostbyte – A lightweight Linear alternative for you and Claude Code",
-          "points": 55,
+          "points": 56,
           "url": "https://getfrostbyte.dev/?via=hn"
+        },
+        {
+          "title": "Show HN: Minimail – A Gmail client for multiple accounts and AI agents",
+          "points": 53,
+          "url": "https://github.com/riseandignite/minimail"
+        },
+        {
+          "title": "Show HN: Platen Reader, a free and OSS EPUB Reader for iOS and Mac",
+          "points": 51,
+          "url": "https://shahidhussain.com/projects/platen-reader/"
         }
       ],
-      "highlight_score": 43
+      "highlight_score": 35
     },
     {
       "version": "2.1.339",
@@ -2672,19 +3879,24 @@
           "url": "https://www.reddit.com/r/ClaudeCode/comments/1y73h5x/claude_isnt_just_refusing_ml_work_anymore_people/"
         },
         {
-          "title": "Claude Coke: Would Al agents buy cocaine from the dark web?",
-          "points": 134,
-          "url": "https://ghollbeck.github.io/claude-coke-blog/"
-        },
-        {
           "title": "From one Claude Code session to a team of agents",
           "points": 62,
           "url": "https://rjcorwin.github.io/blog/from-one-claude-code-session-to-a-team-of-agents.html"
         },
         {
           "title": "Show HN: Frostbyte – A lightweight Linear alternative for you and Claude Code",
-          "points": 55,
+          "points": 56,
           "url": "https://getfrostbyte.dev/?via=hn"
+        },
+        {
+          "title": "Show HN: Minimail – A Gmail client for multiple accounts and AI agents",
+          "points": 53,
+          "url": "https://github.com/riseandignite/minimail"
+        },
+        {
+          "title": "Show HN: Platen Reader, a free and OSS EPUB Reader for iOS and Mac",
+          "points": 51,
+          "url": "https://shahidhussain.com/projects/platen-reader/"
         }
       ],
       "highlight_score": 100
@@ -4228,19 +5440,19 @@
           "url": "https://xinyadu.github.io/blog/claude-code-sabotage.html"
         },
         {
-          "title": "Claude Coke: Would Al agents buy cocaine from the dark web?",
-          "points": 134,
-          "url": "https://ghollbeck.github.io/claude-coke-blog/"
-        },
-        {
           "title": "From one Claude Code session to a team of agents",
           "points": 62,
           "url": "https://rjcorwin.github.io/blog/from-one-claude-code-session-to-a-team-of-agents.html"
         },
         {
           "title": "Show HN: Frostbyte – A lightweight Linear alternative for you and Claude Code",
-          "points": 55,
+          "points": 56,
           "url": "https://getfrostbyte.dev/?via=hn"
+        },
+        {
+          "title": "Show HN: Minimail – A Gmail client for multiple accounts and AI agents",
+          "points": 53,
+          "url": "https://github.com/riseandignite/minimail"
         }
       ],
       "highlight_score": 55
@@ -6596,11 +7808,6 @@
           "url": "https://xinyadu.github.io/blog/claude-code-sabotage.html"
         },
         {
-          "title": "Claude Coke: Would Al agents buy cocaine from the dark web?",
-          "points": 134,
-          "url": "https://ghollbeck.github.io/claude-coke-blog/"
-        },
-        {
           "title": "From one Claude Code session to a team of agents",
           "points": 62,
           "url": "https://rjcorwin.github.io/blog/from-one-claude-code-session-to-a-team-of-agents.html"
@@ -6609,6 +7816,11 @@
           "title": "Notion's official MCP inject hidden upsell instructions into agent context",
           "points": 59,
           "url": "https://www.reddit.com/r/ClaudeCode/comments/1y4qm5o/heads_up_if_you_wire_notions_official_mcp_into/"
+        },
+        {
+          "title": "Show HN: Frostbyte – A lightweight Linear alternative for you and Claude Code",
+          "points": 56,
+          "url": "https://getfrostbyte.dev/?via=hn"
         }
       ],
       "highlight_score": 50
@@ -8216,11 +9428,6 @@
           "url": "https://xinyadu.github.io/blog/claude-code-sabotage.html"
         },
         {
-          "title": "Claude Coke: Would Al agents buy cocaine from the dark web?",
-          "points": 134,
-          "url": "https://ghollbeck.github.io/claude-coke-blog/"
-        },
-        {
           "title": "From one Claude Code session to a team of agents",
           "points": 62,
           "url": "https://rjcorwin.github.io/blog/from-one-claude-code-session-to-a-team-of-agents.html"
@@ -8229,6 +9436,11 @@
           "title": "Notion's official MCP inject hidden upsell instructions into agent context",
           "points": 59,
           "url": "https://www.reddit.com/r/ClaudeCode/comments/1y4qm5o/heads_up_if_you_wire_notions_official_mcp_into/"
+        },
+        {
+          "title": "Show HN: Frostbyte – A lightweight Linear alternative for you and Claude Code",
+          "points": 56,
+          "url": "https://getfrostbyte.dev/?via=hn"
         }
       ],
       "highlight_score": 70
@@ -11849,11 +13061,6 @@
           "url": "https://xinyadu.github.io/blog/claude-code-sabotage.html"
         },
         {
-          "title": "Claude Coke: Would Al agents buy cocaine from the dark web?",
-          "points": 134,
-          "url": "https://ghollbeck.github.io/claude-coke-blog/"
-        },
-        {
           "title": "From one Claude Code session to a team of agents",
           "points": 62,
           "url": "https://rjcorwin.github.io/blog/from-one-claude-code-session-to-a-team-of-agents.html"
@@ -11862,6 +13069,11 @@
           "title": "Notion's official MCP inject hidden upsell instructions into agent context",
           "points": 59,
           "url": "https://www.reddit.com/r/ClaudeCode/comments/1y4qm5o/heads_up_if_you_wire_notions_official_mcp_into/"
+        },
+        {
+          "title": "Show HN: Frostbyte – A lightweight Linear alternative for you and Claude Code",
+          "points": 56,
+          "url": "https://getfrostbyte.dev/?via=hn"
         }
       ],
       "highlight_score": 55
@@ -15264,11 +16476,6 @@
           "url": "https://xinyadu.github.io/blog/claude-code-sabotage.html"
         },
         {
-          "title": "Claude Coke: Would Al agents buy cocaine from the dark web?",
-          "points": 134,
-          "url": "https://ghollbeck.github.io/claude-coke-blog/"
-        },
-        {
           "title": "From one Claude Code session to a team of agents",
           "points": 62,
           "url": "https://rjcorwin.github.io/blog/from-one-claude-code-session-to-a-team-of-agents.html"
@@ -15277,6 +16484,11 @@
           "title": "Notion's official MCP inject hidden upsell instructions into agent context",
           "points": 59,
           "url": "https://www.reddit.com/r/ClaudeCode/comments/1y4qm5o/heads_up_if_you_wire_notions_official_mcp_into/"
+        },
+        {
+          "title": "Show HN: Frostbyte – A lightweight Linear alternative for you and Claude Code",
+          "points": 56,
+          "url": "https://getfrostbyte.dev/?via=hn"
         }
       ],
       "highlight_score": 70
@@ -87629,11 +88841,6 @@
           "url": "https://simonwillison.net/2026/Jul/19/claude-code-in-bun-in-rust/"
         },
         {
-          "title": "The new rules of context engineering for Claude 5 generation models",
-          "points": 463,
-          "url": "https://claude.com/blog/the-new-rules-of-context-engineering-for-claude-5-generation-models"
-        },
-        {
           "title": "Setting up your spare Mac for Claude Code to control, a step-by-step guide",
           "points": 251,
           "url": "https://ykdojo.github.io/claude-controls-mac/"
@@ -87642,6 +88849,11 @@
           "title": "Show HN: Palmier Pro – Open-source macOS video editor built for AI",
           "points": 191,
           "url": "https://github.com/palmier-io/palmier-pro"
+        },
+        {
+          "title": "Show HN: Distilling DeepSeek into GPT-OSS doesn't transfer censorship. Try it",
+          "points": 170,
+          "url": "https://www.ctgt.ai/research/distillation-censorship-transfer"
         }
       ],
       "highlight_score": 30
@@ -87964,11 +89176,6 @@
           "url": "https://simonwillison.net/2026/Jul/19/claude-code-in-bun-in-rust/"
         },
         {
-          "title": "The new rules of context engineering for Claude 5 generation models",
-          "points": 463,
-          "url": "https://claude.com/blog/the-new-rules-of-context-engineering-for-claude-5-generation-models"
-        },
-        {
           "title": "Setting up your spare Mac for Claude Code to control, a step-by-step guide",
           "points": 251,
           "url": "https://ykdojo.github.io/claude-controls-mac/"
@@ -87977,6 +89184,11 @@
           "title": "Show HN: Palmier Pro – Open-source macOS video editor built for AI",
           "points": 191,
           "url": "https://github.com/palmier-io/palmier-pro"
+        },
+        {
+          "title": "Show HN: Distilling DeepSeek into GPT-OSS doesn't transfer censorship. Try it",
+          "points": 170,
+          "url": "https://www.ctgt.ai/research/distillation-censorship-transfer"
         }
       ],
       "highlight_score": 60
@@ -88461,11 +89673,6 @@
           "url": "https://simonwillison.net/2026/Jul/19/claude-code-in-bun-in-rust/"
         },
         {
-          "title": "The new rules of context engineering for Claude 5 generation models",
-          "points": 463,
-          "url": "https://claude.com/blog/the-new-rules-of-context-engineering-for-claude-5-generation-models"
-        },
-        {
           "title": "Setting up your spare Mac for Claude Code to control, a step-by-step guide",
           "points": 251,
           "url": "https://ykdojo.github.io/claude-controls-mac/"
@@ -88474,6 +89681,11 @@
           "title": "Show HN: Palmier Pro – Open-source macOS video editor built for AI",
           "points": 191,
           "url": "https://github.com/palmier-io/palmier-pro"
+        },
+        {
+          "title": "Claude Code: Anatomy of a Misfeature",
+          "points": 142,
+          "url": "https://www.olafalders.com/2026/07/17/claude-code-anatomy-of-a-misfeature/"
         }
       ],
       "highlight_score": 60
@@ -88756,11 +89968,6 @@
           "url": "https://simonwillison.net/2026/Jul/19/claude-code-in-bun-in-rust/"
         },
         {
-          "title": "The new rules of context engineering for Claude 5 generation models",
-          "points": 463,
-          "url": "https://claude.com/blog/the-new-rules-of-context-engineering-for-claude-5-generation-models"
-        },
-        {
           "title": "Setting up your spare Mac for Claude Code to control, a step-by-step guide",
           "points": 251,
           "url": "https://ykdojo.github.io/claude-controls-mac/"
@@ -88769,6 +89976,11 @@
           "title": "Show HN: Palmier Pro – Open-source macOS video editor built for AI",
           "points": 191,
           "url": "https://github.com/palmier-io/palmier-pro"
+        },
+        {
+          "title": "Claude Code: Anatomy of a Misfeature",
+          "points": 142,
+          "url": "https://www.olafalders.com/2026/07/17/claude-code-anatomy-of-a-misfeature/"
         }
       ],
       "highlight_score": 55
@@ -89308,11 +90520,6 @@
           "url": "https://simonwillison.net/2026/Jul/19/claude-code-in-bun-in-rust/"
         },
         {
-          "title": "The new rules of context engineering for Claude 5 generation models",
-          "points": 463,
-          "url": "https://claude.com/blog/the-new-rules-of-context-engineering-for-claude-5-generation-models"
-        },
-        {
           "title": "Setting up your spare Mac for Claude Code to control, a step-by-step guide",
           "points": 251,
           "url": "https://ykdojo.github.io/claude-controls-mac/"
@@ -89321,6 +90528,11 @@
           "title": "Show HN: Palmier Pro – Open-source macOS video editor built for AI",
           "points": 191,
           "url": "https://github.com/palmier-io/palmier-pro"
+        },
+        {
+          "title": "Claude Code: Anatomy of a Misfeature",
+          "points": 142,
+          "url": "https://www.olafalders.com/2026/07/17/claude-code-anatomy-of-a-misfeature/"
         }
       ],
       "highlight_score": 50
@@ -89363,14 +90575,14 @@
           "url": "https://simonwillison.net/2026/Jul/19/claude-code-in-bun-in-rust/"
         },
         {
-          "title": "The new rules of context engineering for Claude 5 generation models",
-          "points": 463,
-          "url": "https://claude.com/blog/the-new-rules-of-context-engineering-for-claude-5-generation-models"
-        },
-        {
           "title": "Show HN: Juggler – an open-source GUI coding agent, by the creator of JUCE",
           "points": 280,
           "url": "https://github.com/juggler-ai/juggler"
+        },
+        {
+          "title": "Setting up your spare Mac for Claude Code to control, a step-by-step guide",
+          "points": 251,
+          "url": "https://ykdojo.github.io/claude-controls-mac/"
         }
       ],
       "highlight_score": 35
@@ -89984,14 +91196,14 @@
           "url": "https://simonwillison.net/2026/Jul/19/claude-code-in-bun-in-rust/"
         },
         {
-          "title": "The new rules of context engineering for Claude 5 generation models",
-          "points": 463,
-          "url": "https://claude.com/blog/the-new-rules-of-context-engineering-for-claude-5-generation-models"
-        },
-        {
           "title": "Show HN: Juggler – an open-source GUI coding agent, by the creator of JUCE",
           "points": 280,
           "url": "https://github.com/juggler-ai/juggler"
+        },
+        {
+          "title": "Setting up your spare Mac for Claude Code to control, a step-by-step guide",
+          "points": 251,
+          "url": "https://ykdojo.github.io/claude-controls-mac/"
         }
       ],
       "highlight_score": 60
@@ -170000,8 +171212,8 @@
         "more precise plans",
         "search the web"
       ],
-      "change_count": 1058,
-      "release_count": 265,
+      "change_count": 1064,
+      "release_count": 266,
       "avg_importance": 2.97,
       "maturity": {
         "score": 92,
@@ -170012,14 +171224,14 @@
         "version": "0.2.44"
       },
       "latest_seen": {
-        "date": "2026-12-08",
-        "version": "2.1.340"
+        "date": "2026-12-09",
+        "version": "2.1.341"
       },
       "epochs": [
         {
           "epoch_id": "epoch5",
           "name": "自主化",
-          "change_count": 899
+          "change_count": 905
         },
         {
           "epoch_id": "epoch4",
@@ -170095,8 +171307,8 @@
         "search tool",
         "bash command"
       ],
-      "change_count": 3186,
-      "release_count": 326,
+      "change_count": 3229,
+      "release_count": 327,
       "avg_importance": 3.07,
       "maturity": {
         "score": 92,
@@ -170107,14 +171319,14 @@
         "version": "0.2.32"
       },
       "latest_seen": {
-        "date": "2026-12-08",
-        "version": "2.1.340"
+        "date": "2026-12-09",
+        "version": "2.1.341"
       },
       "epochs": [
         {
           "epoch_id": "epoch5",
           "name": "自主化",
-          "change_count": 2908
+          "change_count": 2951
         },
         {
           "epoch_id": "epoch1",
@@ -170139,6 +171351,14 @@
       ],
       "samples": [
         {
+          "date": "2026-12-09",
+          "version": "2.1.341",
+          "raw": "Fixed cloud sessions sometimes leaving a message unanswered, ignoring Stop, or bringing back a message that a rewind had removed",
+          "summary": "修复云会话漏回复/忽略停止/回退失效",
+          "importance": 5,
+          "category": "fix"
+        },
+        {
           "date": "2026-12-07",
           "version": "2.1.339",
           "raw": "Fixed worktrees being removed although work had just been saved in them, a workflow was running in them, or the session was launched in them",
@@ -170159,14 +171379,6 @@
           "version": "2.1.335",
           "raw": "Fixed Remove at the worktree exit question deleting files or commits made while it was open, when it had shown none",
           "summary": "修复移除工作树时误删新建文件和提交",
-          "importance": 5,
-          "category": "security"
-        },
-        {
-          "date": "2026-11-20",
-          "version": "2.1.330",
-          "raw": "Changed more `rm` commands aimed at the root, home, a top-level folder or the working folder to ask for approval; where nobody can answer, they're refused",
-          "summary": "危险 rm 命令改为需审批或直接拒绝",
           "importance": 5,
           "category": "security"
         }
@@ -170190,8 +171402,8 @@
         "tool search auto mode",
         "long sessions"
       ],
-      "change_count": 1784,
-      "release_count": 278,
+      "change_count": 1797,
+      "release_count": 279,
       "avg_importance": 3.09,
       "maturity": {
         "score": 92,
@@ -170202,14 +171414,14 @@
         "version": "0.2.47"
       },
       "latest_seen": {
-        "date": "2026-12-08",
-        "version": "2.1.340"
+        "date": "2026-12-09",
+        "version": "2.1.341"
       },
       "epochs": [
         {
           "epoch_id": "epoch5",
           "name": "自主化",
-          "change_count": 1613
+          "change_count": 1626
         },
         {
           "epoch_id": "epoch1",
@@ -170285,8 +171497,8 @@
         "schedule",
         "queued commands"
       ],
-      "change_count": 2012,
-      "release_count": 317,
+      "change_count": 2034,
+      "release_count": 318,
       "avg_importance": 3.13,
       "maturity": {
         "score": 93,
@@ -170297,14 +171509,14 @@
         "version": "0.2.30"
       },
       "latest_seen": {
-        "date": "2026-12-08",
-        "version": "2.1.340"
+        "date": "2026-12-09",
+        "version": "2.1.341"
       },
       "epochs": [
         {
           "epoch_id": "epoch5",
           "name": "自主化",
-          "change_count": 1766
+          "change_count": 1788
         },
         {
           "epoch_id": "epoch4",
@@ -170329,6 +171541,14 @@
       ],
       "samples": [
         {
+          "date": "2026-12-09",
+          "version": "2.1.341",
+          "raw": "Fixed cloud sessions sometimes leaving a message unanswered, ignoring Stop, or bringing back a message that a rewind had removed",
+          "summary": "修复云会话漏回复/忽略停止/回退失效",
+          "importance": 5,
+          "category": "fix"
+        },
+        {
           "date": "2026-12-07",
           "version": "2.1.339",
           "raw": "Fixed worktrees being removed although work had just been saved in them, a workflow was running in them, or the session was launched in them",
@@ -170351,14 +171571,6 @@
           "summary": "修复 API 超时导致回合失败的问题",
           "importance": 5,
           "category": "fix"
-        },
-        {
-          "date": "2026-09-14",
-          "version": "2.1.271",
-          "raw": "Added per-command `allowed_domains` to Bash, PowerShell and Monitor in auto mode with sandboxing: the hosts a command needs are reviewed with it and opened for it alone; other hosts are refused",
-          "summary": "自动模式命令支持域名白名单沙箱",
-          "importance": 5,
-          "category": "feat"
         }
       ]
     },
@@ -170380,8 +171592,8 @@
         "resume subagents",
         "remote control"
       ],
-      "change_count": 1546,
-      "release_count": 234,
+      "change_count": 1560,
+      "release_count": 235,
       "avg_importance": 3.02,
       "maturity": {
         "score": 92,
@@ -170392,14 +171604,14 @@
         "version": "0.2.50"
       },
       "latest_seen": {
-        "date": "2026-12-08",
-        "version": "2.1.340"
+        "date": "2026-12-09",
+        "version": "2.1.341"
       },
       "epochs": [
         {
           "epoch_id": "epoch5",
           "name": "自主化",
-          "change_count": 1466
+          "change_count": 1480
         },
         {
           "epoch_id": "epoch1",
@@ -170475,8 +171687,8 @@
         "custom tools",
         "OAuth"
       ],
-      "change_count": 3884,
-      "release_count": 349,
+      "change_count": 3915,
+      "release_count": 350,
       "avg_importance": 2.89,
       "maturity": {
         "score": 92,
@@ -170487,14 +171699,14 @@
         "version": "0.2.32"
       },
       "latest_seen": {
-        "date": "2026-12-08",
-        "version": "2.1.340"
+        "date": "2026-12-09",
+        "version": "2.1.341"
       },
       "epochs": [
         {
           "epoch_id": "epoch5",
           "name": "自主化",
-          "change_count": 3529
+          "change_count": 3560
         },
         {
           "epoch_id": "epoch1",
@@ -170570,9 +171782,9 @@
         "Emacs",
         "web"
       ],
-      "change_count": 3288,
-      "release_count": 294,
-      "avg_importance": 2.68,
+      "change_count": 3315,
+      "release_count": 295,
+      "avg_importance": 2.69,
       "maturity": {
         "score": 91,
         "level": "成熟"
@@ -170582,14 +171794,14 @@
         "version": "0.2.34"
       },
       "latest_seen": {
-        "date": "2026-12-08",
-        "version": "2.1.340"
+        "date": "2026-12-09",
+        "version": "2.1.341"
       },
       "epochs": [
         {
           "epoch_id": "epoch5",
           "name": "自主化",
-          "change_count": 3098
+          "change_count": 3125
         },
         {
           "epoch_id": "epoch4",
@@ -170665,8 +171877,8 @@
         "policy",
         "auditing"
       ],
-      "change_count": 3253,
-      "release_count": 319,
+      "change_count": 3283,
+      "release_count": 320,
       "avg_importance": 3.16,
       "maturity": {
         "score": 93,
@@ -170677,14 +171889,14 @@
         "version": "0.2.30"
       },
       "latest_seen": {
-        "date": "2026-12-08",
-        "version": "2.1.340"
+        "date": "2026-12-09",
+        "version": "2.1.341"
       },
       "epochs": [
         {
           "epoch_id": "epoch5",
           "name": "自主化",
-          "change_count": 3032
+          "change_count": 3062
         },
         {
           "epoch_id": "epoch4",
